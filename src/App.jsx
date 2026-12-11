@@ -6,6 +6,7 @@ import ReadingLog from './components/ReadingLog';
 import BookStatus from './components/BookStatus';
 import AdminDashboard from './components/AdminDashboard';
 import InquiryQuestion from './components/InquiryQuestion';
+import GradeView from './components/GradeView';
 
 // view: 'menu' | 'form' | 'history' | 'readingLog' | 'books' | 'inquiry'
 export default function App() {
@@ -66,6 +67,12 @@ export default function App() {
           )}
 
           <div className="menu-card">
+            <h2>내 성적 보기</h2>
+            <p>예비 고3 워크북을 채울 때 필요한 내 등급·모의고사 성적을 확인해요. (2학년 2학기는 중간고사까지만 반영)</p>
+            <button onClick={() => setView('grades')}>확인하기</button>
+          </div>
+
+          <div className="menu-card">
             <h2>탐구 질문 다듬기</h2>
             <p>독서록에 적은 질문을 골라, 조사해볼 만한 탐구 질문으로 바꿔보세요.</p>
             <button onClick={() => setView('inquiry')}>시작하기</button>
@@ -113,6 +120,10 @@ export default function App() {
 
       {view === 'readingLog' && (
         <ReadingLog studentId={student.studentId} studentName={student.studentName} onCancel={() => setView('menu')} />
+      )}
+
+      {view === 'grades' && (
+        <GradeView studentId={student.studentId} password={student.password} onCancel={() => setView('menu')} />
       )}
 
       {view === 'inquiry' && (

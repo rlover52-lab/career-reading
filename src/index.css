@@ -383,3 +383,13 @@ textarea:focus-visible {
   padding: 0;
   margin-bottom: 24px;
 }
+
+.grade-table {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.grade-table th,
+.grade-table td {
+  padding: 8px 10px;
+}

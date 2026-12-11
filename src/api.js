@@ -74,3 +74,8 @@ export function saveInquiry(studentId, studentName, data) {
 export function getInquiry(studentId) {
   return callScript({ action: 'getInquiry', studentId });
 }
+
+// 내 성적 보기 (학번+비밀번호로 본인 확인 후 조회)
+export function getGrades(studentId, password) {
+  return callScript({ action: 'getGrades', studentId, password });
+}
