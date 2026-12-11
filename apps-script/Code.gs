@@ -105,6 +105,14 @@ function doPost(e) {
         result = grades_get(body.studentId, body.password);
         break;
 
+      case 'getSlidesInfo':
+        result = slides_info(body.studentId, body.password);
+        break;
+
+      case 'getSlides':
+        result = slides_get(body.studentId, body.password, body.deck, body.from, body.count);
+        break;
+
       default:
         result = { success: false, message: '알 수 없는 요청입니다.' };
     }

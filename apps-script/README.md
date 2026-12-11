@@ -12,5 +12,6 @@
 | ReadingLogApi.gs | 주간 독서록 저장·조회, 관리자 날짜별 기록 현황 | saveReadingLog, getReadingLog, readingLogTodayOverview |
 | inquiry.gs | 탐구 질문 다듬기 (탐구질문 탭) | saveInquiry, getInquiry |
 | grades.gs | 내 성적 보기 — 비번 재확인 후 본인 성적만 (GRADES_OPEN으로 열고 닫음) | getGrades |
+| slides.gs | 특강 자료 보기 — 비번 재확인 후 드라이브 비공개 폴더의 슬라이드 그림 전달 (SLIDES_OPEN으로 열고 닫음) | getSlidesInfo, getSlides |
 
 배포: 배포 → 배포 관리 → 연필 → 버전: 새 버전 → 배포 (새 배포 금지: 주소가 바뀜)

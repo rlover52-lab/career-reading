@@ -393,3 +393,126 @@ textarea:focus-visible {
 .grade-table td {
   padding: 8px 10px;
 }
+
+/* --- 특강 자료 보기 --- */
+.slides-panel {
+  max-width: 1100px;
+}
+.slides-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  margin: 0 0 16px;
+}
+.slides-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.slides-tabs button {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 8px;
+  font-size: 15px;
+}
+.slides-tabs button.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.slides-count {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.slides-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2000 / 1118;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.slides-frame.portrait {
+  aspect-ratio: 1600 / 2263;
+  max-width: min(100%, calc((100vh - 220px) * 1600 / 2263 * 1.6));
+  margin: 0 auto;
+}
+.slides-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.slides-frame:fullscreen {
+  border: none;
+  border-radius: 0;
+  max-width: none;
+  aspect-ratio: auto;
+  background: #000;
+}
+.slides-loading {
+  color: var(--sage-dark);
+  font-size: 15px;
+}
+.slides-nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14%;
+  border: none;
+  background: transparent;
+  color: rgba(30, 42, 56, 0.35);
+  font-size: 44px;
+  padding: 0;
+}
+.slides-nav.prev {
+  left: 0;
+}
+.slides-nav.next {
+  right: 0;
+}
+.slides-nav:disabled {
+  visibility: hidden;
+}
+.slides-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 6px;
+  flex-wrap: wrap;
+}
+.slides-bar button {
+  padding: 10px 18px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  font-size: 15px;
+}
+.slides-bar button:disabled {
+  opacity: 0.35;
+}
+.slides-bar select {
+  font-size: 15px;
+  padding: 6px 8px;
+}
+.slides-bar .slides-full {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #fff;
+}
+.slides-credit {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--sage-dark);
+  text-align: center;
+}

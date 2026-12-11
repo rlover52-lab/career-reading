@@ -7,6 +7,7 @@ import BookStatus from './components/BookStatus';
 import AdminDashboard from './components/AdminDashboard';
 import InquiryQuestion from './components/InquiryQuestion';
 import GradeView from './components/GradeView';
+import SlideViewer from './components/SlideViewer';
 
 // view: 'menu' | 'form' | 'history' | 'readingLog' | 'books' | 'inquiry'
 export default function App() {
@@ -73,6 +74,12 @@ export default function App() {
           </div>
 
           <div className="menu-card">
+            <h2>예비 고3 특강 자료</h2>
+            <p>오늘 특강 슬라이드와 워크북을 다시 볼 수 있어요. 태블릿에서는 전체 화면으로 크게 보세요.</p>
+            <button onClick={() => setView('slides')}>자료 보기</button>
+          </div>
+
+          <div className="menu-card">
             <h2>탐구 질문 다듬기</h2>
             <p>독서록에 적은 질문을 골라, 조사해볼 만한 탐구 질문으로 바꿔보세요.</p>
             <button onClick={() => setView('inquiry')}>시작하기</button>
@@ -124,6 +131,10 @@ export default function App() {
 
       {view === 'grades' && (
         <GradeView studentId={student.studentId} password={student.password} onCancel={() => setView('menu')} />
+      )}
+
+      {view === 'slides' && (
+        <SlideViewer studentId={student.studentId} password={student.password} onCancel={() => setView('menu')} />
       )}
 
       {view === 'inquiry' && (

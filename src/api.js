@@ -79,3 +79,12 @@ export function getInquiry(studentId) {
 export function getGrades(studentId, password) {
   return callScript({ action: 'getGrades', studentId, password });
 }
+
+// 특강 자료 보기 (학번+비밀번호로 본인 확인 후 슬라이드 그림 전달)
+export function getSlidesInfo(studentId, password) {
+  return callScript({ action: 'getSlidesInfo', studentId, password });
+}
+
+export function getSlides(studentId, password, deck, from, count) {
+  return callScript({ action: 'getSlides', studentId, password, deck, from, count });
+}
